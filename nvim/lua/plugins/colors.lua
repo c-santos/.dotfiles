@@ -233,13 +233,6 @@ return {
         end,
     },
     {
-        "sainnhe/gruvbox-material",
-        config = function()
-            vim.g.gruvbox_material_enable_italic = false
-            vim.g.gruvbox_material_background = "hard"
-        end,
-    },
-    {
         "vague-theme/vague.nvim",
         config = function()
             require("vague").setup({
@@ -252,4 +245,15 @@ return {
             })
         end
     },
+    {
+        'kungfusheep/mfd.nvim',
+        lazy = false,
+        priority = 1000,
+        config = function()
+            require("mfd").setup({
+                no_italic = true,
+                bright_comments = true,
+            })
+        end
+    }
 }
