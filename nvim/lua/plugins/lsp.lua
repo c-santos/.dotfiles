@@ -77,15 +77,12 @@ return {
         vim.lsp.config("lua_ls", {
             capabilities = capabilities,
             on_attach = on_attach,
-            handlers = {
-                ["textDocument/hover"] = vim.lsp.with(
-                    vim.lsp.handlers.hover,
-                    { border = "rounded" }
-                ),
-            },
             settings = {
                 Lua = {
                     runtime = { version = "LuaJIT" },
+                    workspace = {
+                        library = { vim.env.VIMRUNTIME }
+                    },
                     diagnostics = {
                         globals = {
                             "bit",
@@ -119,12 +116,6 @@ return {
                     vim.lsp.config(server_name, {
                         capabilities = capabilities,
                         on_attach = on_attach,
-                        -- handlers = {
-                        --     ["textDocument/hover"] = vim.lsp.with(
-                        --         vim.lsp.handlers.hover,
-                        --         { border = "rounded" }
-                        --     ),
-                        -- },
                     })
                 end,
             },
@@ -180,7 +171,7 @@ return {
                 signs = true,
                 underline = true,
                 border = "rounded",
-                source = "always",
+                source = true,
                 header = "",
             },
         })
