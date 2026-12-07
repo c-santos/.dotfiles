@@ -21,6 +21,7 @@ export VISUAL="nvim"
 # PYTHON
 export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:/usr/bin/openssl"
+export PATH="$PATH:$HOME/.config/local/share/../bin"
 
 # GO
 export GOPATH=$HOME/go

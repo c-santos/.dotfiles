@@ -43,4 +43,3 @@ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || pr
 # Starship
 eval "$(starship init zsh)"
 
-# . "$HOME/.config/local/share/../bin/env"
