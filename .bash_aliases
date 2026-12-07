@@ -161,3 +161,25 @@ alias kcl=connect_to_logscale_cluster
 alias kcc=connect_to_core_cluster
 
 alias c="code --remote wsl+Ubuntu-24.04 ."
+
+list_or_show_kv_secret_prod() {
+    vault="kv-aks-spyglass-c-prd"
+    if [[ -n $1 ]] then
+        az keyvault secret list --vault-name $vault | grep $1 | cut -d ':' -f2 | cut -d '"' -f2 | grep -v https | fzf-tmux -p -- -i --layout=reverse | xargs az keyvault secret show --vault-name $vault --name
+    else
+        az keyvault secret list --vault-name $vault | grep name | cut -d ':' -f2 | cut -d '"' -f2 | fzf-tmux -p -- -i --layout=reverse | xargs az keyvault secret show --vault-name $vault --name
+    fi
+}
+
+list_or_show_kv_secret_dev() {
+    vault="kv-aks-spyglass-c-dev"
+    if [[ -n $1 ]] then
+        az keyvault secret list --vault-name $vault | grep $1 | cut -d ':' -f2 | cut -d '"' -f2 | grep -v https | fzf-tmux -p -- -i --layout=reverse | xargs az keyvault secret show --vault-name $vault --name
+    else
+        az keyvault secret list --vault-name $vault | grep name | cut -d ':' -f2 | cut -d '"' -f2 | fzf-tmux -p -- -i --layout=reverse | xargs az keyvault secret show --vault-name $vault --name
+    fi
+}
+
+
+alias kvcp=list_or_show_kv_secret_prod
+alias kvcd=list_or_show_kv_secret_dev
