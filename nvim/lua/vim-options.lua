@@ -23,6 +23,8 @@ vim.g.have_nerd_font = true
 vim.opt.guicursor = "" -- block cursor on insert mode
 vim.opt.colorcolumn = "100"
 
+vim.opt.winborder = "rounded"
+
 -- buffer behavior settings
 
 -- tabs and indents
