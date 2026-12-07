@@ -1,0 +1,8 @@
+hello:
+  test:
+    - thing: 1
+    - thing: "2"
+  things:
+
+world:
+  planets: ["earth", "mars"]
