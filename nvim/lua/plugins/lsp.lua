@@ -1,13 +1,12 @@
 local language_servers = {
     "lua_ls",
-    "ts_ls",
+    "tsc",
     "jsonls",
     "cssls",
-    "docker_compose_language_service",
-    "dockerls",
-    "tailwindcss",
+    "docker-language-server",
     "gopls",
-    "basedpyright"
+    "basedpyright",
+    "vimls"
 }
 
 return {
