@@ -18,7 +18,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins")
 
-Color("mfd-paper")
+Color("catppuccin-mocha")
 -- Color("rose-pine-moon")
 
 print("oh hello there -- nvim version ", vim.version())
