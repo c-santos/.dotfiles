@@ -114,7 +114,7 @@ find_project() {
     local proj
 
     # find cmd changes dep on OS
-    proj=$(fdfind . ~/Dev --type d --type l -a -d 1 | fzf-tmux -p)
+    proj=$(fdfind . ~/Dev --type d --type l -a -d 1 | fzf)
 
     if [[ -n $proj ]] then
         echo "\n\t🛬 You are now in: $proj\n"
@@ -122,7 +122,7 @@ find_project() {
     fi
 }
 alias fp=find_project
-alias f='fdfind --hidden --exclude .git| fzf-tmux -p | xargs nvim'
+alias f='fdfind --hidden --exclude .git| fzf | xargs nvim'
 
 
 connect_to_logscale_cluster() {
