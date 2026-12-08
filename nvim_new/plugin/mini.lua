@@ -17,10 +17,7 @@ require("mini.pick").setup({
     }
 })
 
--- vim.keymap.set("n", "<leader>pf", "<CMD>Pick files<CR>")
-vim.keymap.set("n", "<leader>pf", function ()
-    Snacks.picker.files()
-end)
+vim.keymap.set("n", "<leader>pf", "<CMD>Pick files<CR>")
 vim.keymap.set("n", "<leader>pp", "<CMD>Pick files tool='git'<CR>")
 vim.keymap.set("n", "<leader>ps", "<CMD>Pick grep_live<CR>")
 
