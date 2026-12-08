@@ -1,0 +1,5 @@
+services:
+    my_service:
+    hello:
+      world:
+        - ["earth"]

@@ -1,0 +1,117 @@
+vim.pack.add({
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "master"},
+    -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
+    -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" }
+})
+
+-- local conf = require("nvim-treesitter.configs")
+-- conf.setup({
+--     ensure_installed = {
+--         "lua",
+--         "javascript",
+--         "typescript",
+--         "python",
+--         "html",
+--         "sql",
+--         "yaml",
+--         "css",
+--         "tsx",
+--         "typescript",
+--         "json",
+--         "dockerfile",
+--         "git_config",
+--         "gitignore",
+--         "git_rebase",
+--         "gitcommit",
+--         "markdown",
+--         "vimdoc",
+--         "bash",
+--         "http"
+--     },
+--     sync_install = false,
+--     auto_install = true,
+--     highlight = { enable = true },
+--     indent = { enable = true },
+--     endwise = {
+--         enable = true
+--     }
+-- })
+--
+require("nvim-treesitter").setup()
+
+-- require("nvim-treesitter-textobjects").setup({
+--     select = {
+--         enable = true,
+--         lookahead = true,
+--         keymaps = {
+--             ["a="] = {
+--                 query = "@assignment.outer",
+--                 desc = "Select outer part"
+--             },
+--             ["i="] = {
+--                 query = "@assignment.inner",
+--                 desc = "Select inner part"
+--             },
+--             ["if"] = {
+--                 query = "@function.inner",
+--                 desc = "Select inside func"
+--             },
+--             ["af"] = {
+--                 query = "@function.outer",
+--                 desc = "Select outside func"
+--             },
+--             ["aa"] = {
+--                 query = "@parameter.outer",
+--                 desc = "Select outside argument"
+--             },
+--             ["ia"] = {
+--                 query = "@parameter.inner",
+--                 desc = "Select inside argument"
+--             },
+--             ["ai"] = {
+--                 query = "@conditional.outer",
+--                 desc = "Select outside conditional"
+--             },
+--             ["ii"] = {
+--                 query = "@conditional.inner",
+--                 desc = "Select inside conditional"
+--             },
+--             ["ic"] = {
+--                 query = "@class.inner",
+--                 desc = "Select inside class"
+--             },
+--             ["ac"] = {
+--                 query = "@class.outer",
+--                 desc = "Select outside class"
+--             }
+--         }
+--     },
+--     move = {
+--         enable = true,
+--         set_jumps = true,
+--         goto_next_start = {
+--             -- Go to start of next method
+--             [']]'] = "@function.outer"
+--         },
+--         goto_previous_start = {
+--             -- Go to start of previous method
+--             ['[['] = "@function.outer"
+--         }
+--     },
+--     lsp_interop = {
+--         enable = true,
+--         border = 'rounded',
+--         floating_preview_opts = {},
+--         peek_definition_code = {
+--             ["gk"] = "@function.outer"
+--         }
+--     }
+-- })
+--
+-- require("nvim-treesitter-context").setup({
+--     enable = true,
+--     line_numbers = true,
+--     multiline_threshold = 2,
+--     max_lines = 2,
+--     trim_scope = 'inner'
+-- })
