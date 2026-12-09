@@ -39,6 +39,7 @@ end
 vim.keymap.set("n", "<leader>pf", "<CMD>Pick files_hidden<CR>")
 vim.keymap.set("n", "<leader>pp", "<CMD>Pick files_hidden tool='git'<CR>")
 vim.keymap.set("n", "<leader>ps", "<CMD>Pick grep_live<CR>")
+vim.keymap.set("n", "<leader>pb", "<CMD>Pick buffers<CR>")
 
 require("mini.extra").setup()
 
