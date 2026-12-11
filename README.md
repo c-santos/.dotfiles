@@ -70,6 +70,7 @@ Here a list of fonts I like:
 - Hack Nerd Font
 - CodeNewRoman Nerd Font
 - JetBrains Nerd Font
+- IoskeleyMono Nerd Font
 
 ## Todo
 
