@@ -3,7 +3,7 @@ local language_servers = {
     "tsc",
     "jsonls",
     "cssls",
-    "docker-language-server",
+    "docker_language_server",
     "gopls",
     "basedpyright",
     "vimls"
