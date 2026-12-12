@@ -52,8 +52,8 @@ cmp.setup({
         ["<CR>"] = cmp.mapping.confirm({ select = true })
     }),
     sources = cmp.config.sources({
-        { name = "nvim_lsp" }
-    },
+            { name = "nvim_lsp" }
+        },
         {
             { name = "buffer" }
         }, { name = "nvim_lsp_signature_help" })
@@ -71,8 +71,8 @@ cmp.setup.cmdline({ "/", "?" }, {
 cmp.setup.cmdline(":", {
     mapping = cmp.mapping.preset.cmdline(),
     sources = cmp.config.sources({
-        { name = "path" }
-    },
+            { name = "path" }
+        },
         {
             { name = "cmdline" }
         }),
@@ -88,7 +88,7 @@ require("mason").setup({
 require("mason-lspconfig").setup({
     ensure_installed = ensure_installed,
     handlers = {
-        function (server_name)
+        function(server_name)
             vim.lsp.config(server_name, {
                 capabilities = caps,
             })
@@ -112,7 +112,7 @@ vim.diagnostic.config({
 vim.keymap.set("n", "D", vim.diagnostic.open_float)
 
 vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function (ev)
+    callback = function(ev)
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
         if client ~= nil and client:supports_method("textDocument/completion") then
             vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
@@ -124,16 +124,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.keymap.set(mode, lhs, rhs, { desc = desc, buf = ev.buf })
         end
 
+        local builtin = require("telescope.builtin")
+
+        set("n", "gd", builtin.lsp_definitions, "[G]oto [D]efinition")
+        set("n", "gr", builtin.lsp_references, "[G]oto [R]eferences")
+        set("n", "gi", builtin.lsp_implementations, "[G]oto [I]mplementation")
+
         set("n", "K", vim.lsp.buf.hover, "Hover documentation.")
         set("n", "<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
         set("n", "<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
-        set("n", "gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
         set("n", "gb", "<c-t>", "[G]o [b]ack with tagstack")
-        set("n", "gi", vim.lsp.buf.implementation, "[G]oto [I]mplementation")
-        set(
-            "n", "gr", function () require("mini.extra").pickers.lsp({ scope = "references" }) end,
-            "[G]oto [R]eferences"
-        )
     end
 })
 
@@ -141,52 +141,52 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.cmd("set completeopt+=noselect")
 
 -- don't create newline when selecting completion
-vim.keymap.set("i", '<CR>', function ()
+vim.keymap.set("i", '<CR>', function()
     return vim.fn.pumvisible() == 1 and '<C-y>' or '<CR>'
 end, { expr = true }
 )
 
-vim.o.autocomplete = true
+-- vim.o.autocomplete = true
 
----@type table<number, { token: lsp.ProgressToken, msg: string, done: boolean } []>
-local progress = vim.defaulttable()
-vim.api.nvim_create_autocmd("LspProgress", {
-    ---@param ev { data: { client_id: integer, params: lsp.ProgressParams } }
-    callback = function (ev)
-        local client = vim.lsp.get_client_by_id(ev.data.client_id)
-        local value = ev.data.params.value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
-        if not client or type(value) ~= "table" then
-            return
-        end
-        local p = progress[client.id]
-
-        for i = 1, #p + 1 do
-            if i == #p + 1 or p[i].token == ev.data.params.token then
-                p[i] = {
-                    token = ev.data.params.token,
-                    msg = ("[%3d%%] %s%s"):format(
-                        value.kind == "end" and 100 or value.percentage or 100, value.title or "",
-                        value.message and (" **%s**"):format(value.message) or ""
-                    ),
-                    done = value.kind == "end"
-                }
-                break
-            end
-        end
-
-        local msg = {} ---@type string[]
-        progress[client.id] = vim.tbl_filter(function (v)
-            return table.insert(msg, v.msg) or not v.done
-        end, p)
-
-        local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
-        vim.notify(table.concat(msg, "\n"), "info", {
-            id = "lsp_progress",
-            title = client.name,
-            opts = function (notif)
-                notif.icon = #progress[client.id] == 0 and " "
-                    or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
-            end
-        })
-    end
-})
+-- ---@type table<number, { token: lsp.ProgressToken, msg: string, done: boolean } []>
+-- local progress = vim.defaulttable()
+-- vim.api.nvim_create_autocmd("LspProgress", {
+--     ---@param ev { data: { client_id: integer, params: lsp.ProgressParams } }
+--     callback = function (ev)
+--         local client = vim.lsp.get_client_by_id(ev.data.client_id)
+--         local value = ev.data.params.value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
+--         if not client or type(value) ~= "table" then
+--             return
+--         end
+--         local p = progress[client.id]
+--
+--         for i = 1, #p + 1 do
+--             if i == #p + 1 or p[i].token == ev.data.params.token then
+--                 p[i] = {
+--                     token = ev.data.params.token,
+--                     msg = ("[%3d%%] %s%s"):format(
+--                         value.kind == "end" and 100 or value.percentage or 100, value.title or "",
+--                         value.message and (" **%s**"):format(value.message) or ""
+--                     ),
+--                     done = value.kind == "end"
+--                 }
+--                 break
+--             end
+--         end
+--
+--         local msg = {} ---@type string[]
+--         progress[client.id] = vim.tbl_filter(function (v)
+--             return table.insert(msg, v.msg) or not v.done
+--         end, p)
+--
+--         local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+--         vim.notify(table.concat(msg, "\n"), "info", {
+--             id = "lsp_progress",
+--             title = client.name,
+--             opts = function (notif)
+--                 notif.icon = #progress[client.id] == 0 and " "
+--                     or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
+--             end
+--         })
+--     end
+-- })
