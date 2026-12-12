@@ -1,4 +1,4 @@
-alias l="ls -latr"
+alias l="ls -halp"
 
 # Config Quick Access
 alias conf="cd $XDG_CONFIG_HOME"
