@@ -3,7 +3,7 @@ vim.opt.termguicolors = true
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.timeoutlen = 750
+vim.opt.timeoutlen = 500
 
 vim.opt.autoread = true
 vim.opt.undofile = true
