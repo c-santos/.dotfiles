@@ -8,7 +8,8 @@ vim.pack.add({
     "https://github.com/hrsh7th/cmp-path",
     "https://github.com/hrsh7th/cmp-cmdline",
     "https://github.com/hrsh7th/cmp-nvim-lsp-signature-help",
-    "https://github.com/j-hui/fidget.nvim"
+    "https://github.com/j-hui/fidget.nvim",
+    "https://github.com/ray-x/lsp_signature.nvim"
     -- "https://github.com/saghen/blink.lib",
     -- "https://github.com/saghen/blink.cmp"
 })
@@ -110,6 +111,20 @@ vim.diagnostic.config({
     }
 })
 vim.keymap.set("n", "D", vim.diagnostic.open_float)
+
+-- Signature help
+local signature_help = {
+    bind = true,
+    handler_opts = {
+        border = "rounded",
+    },
+    hint_prefix = {
+        above = "↙ ",
+        current = "← ",
+        below = "↖ ",
+    },
+}
+require("lsp_signature").setup(signature_help)
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
