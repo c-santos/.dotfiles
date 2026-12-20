@@ -9,6 +9,7 @@ alias zshenv="nvim ~/.zshenv"
 
 alias nvconf="cd ~/.config/nvim; nvim ."
 alias alaconf="nvim ~/.config/alacritty"
+alias alawconf="nvim /mnt/c/Users/jcms1/AppData/Roaming/alacritty/alacritty.toml"
 alias tmuxconf="nvim ~/.tmux.conf"
 alias wezconf="cd ~/.config/wezterm; nvim ."
 alias ghostconf="nvim ~/.config/ghostty/config"
