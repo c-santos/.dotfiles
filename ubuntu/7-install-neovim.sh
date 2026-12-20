@@ -3,6 +3,7 @@ sudo apt install fzf
 sudo apt install fd-find
 sudo apt install xclip
 sudo apt install ripgrep
+cargo binstall tree-sitter-cli
 
 # Download tarball and extract.
 curl -LO https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz
