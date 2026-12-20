@@ -1,7 +1,7 @@
 vim.pack.add({
     { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+    -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" }
     -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" }
 })
 
 local parsers = {
@@ -134,11 +134,11 @@ vim.api.nvim_create_autocmd("PackChanged", { callback = hooks })
 --         }
 --     }
 -- })
-
-require("nvim-treesitter-context").setup({
-    enable = true,
-    line_numbers = true,
-    multiline_threshold = 2,
-    max_lines = 2,
-    trim_scope = 'inner'
-})
+--
+-- require("nvim-treesitter-context").setup({
+--     enable = true,
+--     line_numbers = true,
+--     multiline_threshold = 2,
+--     max_lines = 2,
+--     trim_scope = 'inner'
+-- })
