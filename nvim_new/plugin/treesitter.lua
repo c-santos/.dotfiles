@@ -1,43 +1,70 @@
 vim.pack.add({
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "master"},
-    -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
-    -- { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" }
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" }
 })
 
--- local conf = require("nvim-treesitter.configs")
--- conf.setup({
---     ensure_installed = {
---         "lua",
---         "javascript",
---         "typescript",
---         "python",
---         "html",
---         "sql",
---         "yaml",
---         "css",
---         "tsx",
---         "typescript",
---         "json",
---         "dockerfile",
---         "git_config",
---         "gitignore",
---         "git_rebase",
---         "gitcommit",
---         "markdown",
---         "vimdoc",
---         "bash",
---         "http"
---     },
---     sync_install = false,
---     auto_install = true,
---     highlight = { enable = true },
---     indent = { enable = true },
---     endwise = {
---         enable = true
---     }
--- })
---
-require("nvim-treesitter").setup()
+local parsers = {
+    "go",
+    "lua",
+    "javascript",
+    "typescript",
+    "python",
+    "html",
+    "toml",
+    "sql",
+    "yaml",
+    "css",
+    "tsx",
+    "typescript",
+    "gitignore",
+    "json",
+    "jsdoc",
+    "dockerfile",
+    "markdown",
+    "vimdoc",
+    "bash",
+    "http"
+}
+
+
+require("nvim-treesitter").install(parsers)
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = {
+        "go",
+        "lua",
+        "javascript",
+        "typescript",
+        "python",
+        "html",
+        "toml",
+        "sql",
+        "yaml",
+        "css",
+        "tsx",
+        "typescript",
+        "gitignore",
+        "json",
+        "jsdoc",
+        "dockerfile",
+        "markdown",
+        "vimdoc",
+        "bash",
+        "http"
+    },
+    callback = function ()
+        vim.treesitter.start()
+    end
+})
+
+local hooks = function(ev)
+	local name, kind = ev.data.spec.name, ev.data.kind
+	if name == "nvim-treesitter" and (kind == "install" or kind == "update") then
+		vim.cmd("TSUpdate")
+	end
+end
+vim.api.nvim_create_autocmd("PackChanged", { callback = hooks })
 
 -- require("nvim-treesitter-textobjects").setup({
 --     select = {
@@ -107,11 +134,11 @@ require("nvim-treesitter").setup()
 --         }
 --     }
 -- })
---
--- require("nvim-treesitter-context").setup({
---     enable = true,
---     line_numbers = true,
---     multiline_threshold = 2,
---     max_lines = 2,
---     trim_scope = 'inner'
--- })
+
+require("nvim-treesitter-context").setup({
+    enable = true,
+    line_numbers = true,
+    multiline_threshold = 2,
+    max_lines = 2,
+    trim_scope = 'inner'
+})
