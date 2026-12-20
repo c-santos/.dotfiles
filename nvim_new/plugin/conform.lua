@@ -3,18 +3,18 @@ local conform = require("conform")
 
 conform.setup({
     formatters_by_ft = {
-        javascript = { "prettier" },
-        typescript = { "prettier" },
-        javascriptreact = { "prettier" },
-        typescriptreact = { "prettier" },
+        javascript = { "oxfmt" },
+        typescript = { "oxfmt" },
+        javascriptreact = { "oxfmt" },
+        typescriptreact = { "oxfmt" },
         yaml = { "yamlls" },
-        markdown = { "prettier" },
-        css = { "prettier" },
-        html = { "prettier" },
-        json = { "prettier" },
-        lua = { "luafmt" },
+        markdown = { "oxfmt" },
+        css = { "oxfmt" },
+        html = { "oxfmt" },
+        json = { "oxfmt" },
+        lua = { "oxfmt" },
         go = { "gopls" },
-        py = { "basedpyright" }
+        py = { "oxfmt" }
     }
 })
 
